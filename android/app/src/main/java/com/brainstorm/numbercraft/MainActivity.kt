@@ -103,7 +103,7 @@ private fun NumbercraftApp() {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("numbercraft_progress", 0) }
     var showMenu by remember { mutableStateOf(true) }
-    var modeId by remember { mutableStateOf("target") }
+    var modeId by remember { mutableStateOf("numberlogic") }
     var level by remember { mutableIntStateOf(1) }
     var best by remember { mutableIntStateOf(prefs.getInt("best", 0)) }
     var score by remember { mutableIntStateOf(prefs.getInt("score", 0)) }
@@ -130,7 +130,7 @@ private fun NumbercraftApp() {
             .putInt("${prefix}best", best)
             .putInt("${prefix}score", score)
             .putInt("${prefix}stars", stars)
-            .putInt("best", if (modeId == "target") best else prefs.getInt("best", 0))
+            .putInt("best", if (modeId == "numberlogic") best else prefs.getInt("best", 0))
             .putInt("score", if (modeId == "target") score else prefs.getInt("score", 0))
             .putInt("stars", if (modeId == "target") stars else prefs.getInt("stars", 0))
             .putInt("level", if (modeId == "target") level else prefs.getInt("level", 1))
@@ -142,7 +142,7 @@ private fun NumbercraftApp() {
     fun selectMode(id: String) {
         modeId = id
         val prefix = "mode_${id}_"
-        level = prefs.getInt("${prefix}level", if (id == "target") prefs.getInt("level", 1) else 1).coerceAtLeast(1)
+        level = prefs.getInt("${prefix}level", if (id == "numberlogic") prefs.getInt("level", 1) else 1).coerceAtLeast(1)
         attempts = prefs.getInt("${prefix}attempts", if (id == "target") prefs.getInt("attempts", 0) else 0)
         solved = prefs.getBoolean("${prefix}solved", if (id == "target") prefs.getBoolean("solved", false) else false)
         best = prefs.getInt("${prefix}best", if (id == "target") prefs.getInt("best", 0) else 0)
@@ -206,7 +206,7 @@ private fun NumbercraftApp() {
     val modeLevels = remember(menuRefresh) {
         gameModes.associate { mode ->
             val prefix = "mode_${mode.id}_"
-            mode.id to prefs.getInt("${prefix}level", if (mode.id == "target") prefs.getInt("level", 1) else 1)
+            mode.id to prefs.getInt("${prefix}level", if (mode.id == "numberlogic") prefs.getInt("level", 1) else 1)
         }
     }
 
