@@ -131,10 +131,10 @@ private fun NumbercraftApp() {
             .putInt("${prefix}score", score)
             .putInt("${prefix}stars", stars)
             .putInt("best", if (modeId == "numberlogic") best else prefs.getInt("best", 0))
-            .putInt("score", if (modeId == "target") score else prefs.getInt("score", 0))
-            .putInt("stars", if (modeId == "target") stars else prefs.getInt("stars", 0))
-            .putInt("level", if (modeId == "target") level else prefs.getInt("level", 1))
-            .putString("equation", if (modeId == "target") equation else prefs.getString("equation", ""))
+            .putInt("score", if (modeId == "numberlogic") score else prefs.getInt("score", 0))
+            .putInt("stars", if (modeId == "numberlogic") stars else prefs.getInt("stars", 0))
+            .putInt("level", if (modeId == "numberlogic") level else prefs.getInt("level", 1))
+            .putString("equation", if (modeId == "numberlogic") equation else prefs.getString("equation", ""))
             .apply()
         menuRefresh += 1
     }
@@ -143,15 +143,15 @@ private fun NumbercraftApp() {
         modeId = id
         val prefix = "mode_${id}_"
         level = prefs.getInt("${prefix}level", if (id == "numberlogic") prefs.getInt("level", 1) else 1).coerceAtLeast(1)
-        attempts = prefs.getInt("${prefix}attempts", if (id == "target") prefs.getInt("attempts", 0) else 0)
-        solved = prefs.getBoolean("${prefix}solved", if (id == "target") prefs.getBoolean("solved", false) else false)
-        best = prefs.getInt("${prefix}best", if (id == "target") prefs.getInt("best", 0) else 0)
-        score = prefs.getInt("${prefix}score", if (id == "target") prefs.getInt("score", 0) else 0)
-        stars = prefs.getInt("${prefix}stars", if (id == "target") prefs.getInt("stars", 0) else 0)
+        attempts = prefs.getInt("${prefix}attempts", if (id == "numberlogic") prefs.getInt("attempts", 0) else 0)
+        solved = prefs.getBoolean("${prefix}solved", if (id == "numberlogic") prefs.getBoolean("solved", false) else false)
+        best = prefs.getInt("${prefix}best", if (id == "numberlogic") prefs.getInt("best", 0) else 0)
+        score = prefs.getInt("${prefix}score", if (id == "numberlogic") prefs.getInt("score", 0) else 0)
+        stars = prefs.getInt("${prefix}stars", if (id == "numberlogic") prefs.getInt("stars", 0) else 0)
         targetPuzzle = makePuzzle(level)
         choicePuzzle = makeChoicePuzzle(id, level)
         tokens.clear()
-        val savedEquation = prefs.getString("${prefix}equation", if (id == "target") prefs.getString("equation", "") else "").orEmpty()
+        val savedEquation = prefs.getString("${prefix}equation", if (id == "numberlogic") prefs.getString("equation", "") else "").orEmpty()
         decodeTokens(savedEquation, targetPuzzle).forEach { tokens.add(it) }
         feedback = when {
             solved -> "Wonderful work! You solved this puzzle."
@@ -213,8 +213,8 @@ private fun NumbercraftApp() {
     MaterialTheme(colorScheme = lightColorScheme(primary = Purple, onPrimary = White, background = Paper, surface = White)) {
         Surface(modifier = Modifier.fillMaxSize(), color = Paper) {
             if (showMenu) {
-                val totalStars = gameModes.sumOf { mode -> prefs.getInt("mode_${mode.id}_stars", if (mode.id == "target") prefs.getInt("stars", 0) else 0) }
-                val totalScore = gameModes.sumOf { mode -> prefs.getInt("mode_${mode.id}_score", if (mode.id == "target") prefs.getInt("score", 0) else 0) }
+                val totalStars = gameModes.sumOf { mode -> prefs.getInt("mode_${mode.id}_stars", if (mode.id == "numberlogic") prefs.getInt("stars", 0) else 0) }
+                val totalScore = gameModes.sumOf { mode -> prefs.getInt("mode_${mode.id}_score", if (mode.id == "numberlogic") prefs.getInt("score", 0) else 0) }
                 GameMenu(levels = modeLevels, stars = totalStars, score = totalScore, onSelect = ::selectMode)
             } else {
                 GameScreen(
