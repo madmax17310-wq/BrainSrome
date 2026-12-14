@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.brainstorm.numbercraft"
-    compileSdk = 37
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.brainstorm.numbercraft"
