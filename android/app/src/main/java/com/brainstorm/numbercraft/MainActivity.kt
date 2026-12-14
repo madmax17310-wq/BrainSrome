@@ -127,9 +127,12 @@ private fun NumbercraftApp() {
             .putInt("${prefix}attempts", attempts)
             .putBoolean("${prefix}solved", solved)
             .putString("${prefix}equation", equation)
-            .putInt("best", best)
-            .putInt("score", score)
-            .putInt("stars", stars)
+            .putInt("${prefix}best", best)
+            .putInt("${prefix}score", score)
+            .putInt("${prefix}stars", stars)
+            .putInt("best", if (modeId == "target") best else prefs.getInt("best", 0))
+            .putInt("score", if (modeId == "target") score else prefs.getInt("score", 0))
+            .putInt("stars", if (modeId == "target") stars else prefs.getInt("stars", 0))
             .putInt("level", if (modeId == "target") level else prefs.getInt("level", 1))
             .putString("equation", if (modeId == "target") equation else prefs.getString("equation", ""))
             .apply()
@@ -142,6 +145,9 @@ private fun NumbercraftApp() {
         level = prefs.getInt("${prefix}level", if (id == "target") prefs.getInt("level", 1) else 1).coerceAtLeast(1)
         attempts = prefs.getInt("${prefix}attempts", if (id == "target") prefs.getInt("attempts", 0) else 0)
         solved = prefs.getBoolean("${prefix}solved", if (id == "target") prefs.getBoolean("solved", false) else false)
+        best = prefs.getInt("${prefix}best", if (id == "target") prefs.getInt("best", 0) else 0)
+        score = prefs.getInt("${prefix}score", if (id == "target") prefs.getInt("score", 0) else 0)
+        stars = prefs.getInt("${prefix}stars", if (id == "target") prefs.getInt("stars", 0) else 0)
         targetPuzzle = makePuzzle(level)
         choicePuzzle = makeChoicePuzzle(id, level)
         tokens.clear()
@@ -207,7 +213,9 @@ private fun NumbercraftApp() {
     MaterialTheme(colorScheme = lightColorScheme(primary = Purple, onPrimary = White, background = Paper, surface = White)) {
         Surface(modifier = Modifier.fillMaxSize(), color = Paper) {
             if (showMenu) {
-                GameMenu(levels = modeLevels, stars = stars, score = score, onSelect = ::selectMode)
+                val totalStars = gameModes.sumOf { mode -> prefs.getInt("mode_${mode.id}_stars", if (mode.id == "target") prefs.getInt("stars", 0) else 0) }
+                val totalScore = gameModes.sumOf { mode -> prefs.getInt("mode_${mode.id}_score", if (mode.id == "target") prefs.getInt("score", 0) else 0) }
+                GameMenu(levels = modeLevels, stars = totalStars, score = totalScore, onSelect = ::selectMode)
             } else {
                 GameScreen(
                     mode = activeMode,
