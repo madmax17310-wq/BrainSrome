@@ -4,7 +4,7 @@ Numbercraft is a child-friendly logic puzzle app for Android, designed for rough
 
 ## Open in Android Studio
 
-Open this `android` folder as a project in Android Studio. Install JDK 17, Gradle 9.6.0, and Android SDK Platform 37, then sync and run the `app` configuration on a device or emulator. To create local Gradle wrapper scripts, run `gradle wrapper --gradle-version 9.6.0` from this folder.
+Open this `android` folder as a project in Android Studio. Install JDK 17, Gradle 9.6.0, and Android SDK Platform 36, then sync and run the `app` configuration on a device or emulator. To create local Gradle wrapper scripts, run `gradle wrapper --gradle-version 9.6.0` from this folder.
 
 ## How to play
 
@@ -19,7 +19,7 @@ The app works offline. It requests no network permission and stores progress onl
 ## Build setup
 
 - Minimum Android version: Android 7.0 (API 24)
-- Compile SDK: 37
+- Compile SDK: 36
 - Target SDK: 36
 - Java runtime: 17
 - Android Gradle Plugin: 9.5.1
