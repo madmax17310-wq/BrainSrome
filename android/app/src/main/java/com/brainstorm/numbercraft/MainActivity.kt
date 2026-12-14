@@ -563,8 +563,8 @@ private fun makeChoicePuzzle(modeId: String, level: Int): ChoicePuzzle {
             numberQuestion("What number comes next?\n$row, ?", start + step * 5, "The same amount is added each time.")
         }
         "letterlogic" -> {
-            val start = random.nextInt(0, 10)
-            val step = 2 + (level - 1) % 4
+            val start = random.nextInt(0, 6)
+            val step = 2 + (level - 1) % 3
             val letters = (0..3).map { ('A'.code + start + it * step).toChar() }
             val answer = ('A'.code + start + 4 * step).toChar().toString()
             textQuestion("Which letter comes next?\n${letters.joinToString("  →  ")}  →  ?", answer,
