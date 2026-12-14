@@ -1,6 +1,6 @@
 # Numbercraft for Android
 
-Numbercraft is a child-friendly math puzzle app for Android, designed for roughly ages 7-12. It includes ten different puzzle games, large touch controls, encouraging feedback, and endless levels for each game.
+Numbercraft is a child-friendly logic puzzle app for Android, designed for roughly ages 7-12. It includes ten different puzzle games, large touch controls, encouraging feedback, and endless levels for each game.
 
 ## Open in Android Studio
 
@@ -8,9 +8,9 @@ Open this `android` folder as a project in Android Studio. Install JDK 17, Gradl
 
 ## How to play
 
-Choose among Target Builder, Number Sequence, Times Tables, Number Bonds, Fraction Finder, Shape Sequence, Odd One Out, Place Value, Balance Beam, and Number Riddle. Each game gets its own progress and infinite stream of puzzles.
+Choose among Number Logic, Sequence, Letter Logic, Odd One Out, Logic Puzzle, Grid Puzzle, Detective Logic, Balance Puzzle, Equation Puzzle, and Direction Puzzle. Each mode has independent progress and an endless stream of multiple-choice puzzles.
 
-Target Builder starts with ten curated puzzles, then generates new ones endlessly. The other games also generate new questions as levels increase. Progress, score, stars, and the current equation are saved on the device.
+Every category generates new questions as levels increase. Progress, score, stars, and the current puzzle state are saved on the device.
 
 ## Privacy
 
