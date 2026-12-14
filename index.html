@@ -150,7 +150,8 @@
     $('best').textContent = profile.best || 0;
     $('score').textContent = (profile.score || 0).toLocaleString();
     $('starTotal').textContent = profile.stars || 0;
-    $('undo').disabled = history.length === 0;
+    $('undo').disabled = history.length === 0 || won; 
+    $('restart').disabled = won;
     $('next').hidden = !won;
     const highest = cells.reduce((a, b) => a > b ? a : b, 0n);
     const percent = Number(highest >= target ? 100n : (highest * 100n / target));
@@ -199,13 +200,13 @@
   }
   function hideResult() { $('result').hidden = true; }
   function doUndo() {
-    if (!history.length) return;
+    if (won || !history.length) return;
     const previous = history.pop();
     cells = previous.cells.map(v => BigInt(v));
     moves = previous.moves; won = false; lost = false; selected = []; hintPair = [];
     hideResult(); render(); updateHud(); saveProfile(); toast('Move undone.');
   }
-  function restartPuzzle() { cells = [...initialCells]; moves = 0; selected = []; hintPair = []; history = []; won = false; lost = false; hideResult(); render(); updateHud(); saveProfile(); toast('Puzzle restarted.'); }
+  function restartPuzzle() { if (won) return; cells = [...initialCells]; moves = 0; selected = []; hintPair = []; history = []; won = false; lost = false; hideResult(); render(); updateHud(); saveProfile(); toast('Puzzle restarted.'); }
   function nextPuzzle() { level += 1; newPuzzle(); toast(`Level ${level} - good luck!`); }
   function hint() {
     if (won || lost) return;
