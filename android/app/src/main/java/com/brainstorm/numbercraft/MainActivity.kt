@@ -65,16 +65,16 @@ private data class ChoicePuzzle(val prompt: String, val answer: String, val opti
 private data class GameMode(val id: String, val title: String, val icon: String, val description: String)
 
 private val gameModes = listOf(
-    GameMode("target", "Target Builder", "\uD83C\uDFAF", "Use four numbers to make the target."),
-    GameMode("sequence", "Number Sequence", "\uD83D\uDD22", "Find the missing number in a pattern."),
-    GameMode("times", "Times Tables", "\u2728", "Solve a multiplication mission."),
-    GameMode("bonds", "Number Bonds", "\uD83E\uDDE9", "Find the number that completes the sum."),
-    GameMode("fractions", "Fraction Finder", "\uD83C\uDF55", "Spot a fraction with the same value."),
-    GameMode("shapes", "Shape Sequence", "\uD83D\uDD3A", "Choose the shape that comes next."),
-    GameMode("odd", "Odd One Out", "\uD83D\uDD0E", "Find the number that breaks the pattern."),
-    GameMode("place", "Place Value", "\uD83D\uDCA0", "Discover what a digit is really worth."),
-    GameMode("balance", "Balance Beam", "\u2696\uFE0F", "Make both sides of the equation equal."),
-    GameMode("riddle", "Number Riddle", "\uD83D\uDCA1", "Use the clues to solve a number mystery.")
+    GameMode("numberlogic", "Number Logic", "\uD83E\uDDE0", "Crack number rules and hidden patterns."),
+    GameMode("sequence", "Sequence", "\uD83D\uDD22", "Find the next number or step."),
+    GameMode("letterlogic", "Letter Logic", "\uD83D\uDD24", "Solve alphabet and letter patterns."),
+    GameMode("odd", "Odd One Out", "\uD83D\uDD0E", "Spot the item that does not belong."),
+    GameMode("logic", "Logic Puzzle", "\uD83E\uDDE9", "Use clues and deduction to decide."),
+    GameMode("grid", "Grid Puzzle", "\uD83D\uDDF2", "Complete a number grid correctly."),
+    GameMode("detective", "Detective Logic", "\uD83D\uDD75\uFE0F", "Solve a mini mystery from clues."),
+    GameMode("balance", "Balance Puzzle", "\u2696\uFE0F", "Make both sides balance."),
+    GameMode("equation", "Equation Puzzle", "\u2797", "Find the missing value or operator."),
+    GameMode("direction", "Direction Puzzle", "\uD83E\uDDED", "Track turns and directions.")
 )
 
 private val starterPuzzles = listOf(
@@ -283,9 +283,9 @@ private fun GameMenu(levels: Map<String, Int>, stars: Int, score: Int, onSelect:
         Card(colors = CardDefaults.cardColors(containerColor = Violet), shape = RoundedCornerShape(22.dp)) {
             Column(Modifier.fillMaxWidth().padding(18.dp)) {
                 Text("Pick a puzzle!", color = Ink, fontSize = 24.sp, fontWeight = FontWeight.Black)
-                Text("Ten fun games for curious minds. Pick your favorite and play at your own pace.", color = Muted, fontSize = 14.sp)
+                Text("Ten puzzle categories for curious minds. Pick a challenge and play at your own pace.", color = Muted, fontSize = 14.sp)
                 Spacer(Modifier.height(7.dp))
-                Text("SCORE  ${score.toString().padStart(4, '0')}     10 GAME TYPES", color = Purple, fontSize = 11.sp, fontWeight = FontWeight.Black, letterSpacing = 1.sp)
+                Text("SCORE  ${score.toString().padStart(4, '0')}     10 PUZZLE TYPES", color = Purple, fontSize = 11.sp, fontWeight = FontWeight.Black, letterSpacing = 1.sp)
             }
         }
         Spacer(Modifier.height(14.dp))
@@ -545,39 +545,31 @@ private fun makeChoicePuzzle(modeId: String, level: Int): ChoicePuzzle {
         }
         return ChoicePuzzle(prompt, answer.toString(), values.map(Int::toString).shuffled(random), hint)
     }
+    fun textQuestion(prompt: String, answer: String, options: List<String>, hint: String): ChoicePuzzle {
+        val choices = (listOf(answer) + options.filterNot { it == answer }).distinct().take(4).toMutableList()
+        listOf("Cannot be determined", "None of these", "Option D", "Not enough clues").forEach {
+            if (choices.size < 4 && it !in choices) choices += it
+        }
+        return ChoicePuzzle(prompt, answer, choices.shuffled(random), hint)
+    }
     return when (modeId) {
+        "numberlogic" -> {
+            val n = level + 2
+            numberQuestion("Crack the pattern: 2, 6, 12, 20, ${n * (n + 1)}, ?", (n + 1) * (n + 2), "Each term is the product of two consecutive numbers.")
+        }
         "sequence" -> {
             val start = random.nextInt(1, 12)
-            val step = 2 + (level - 1) % 6
+            val step = 2 + (level - 1) % 8
             val row = (0..4).map { start + step * it }.joinToString(", ")
-            numberQuestion("What number comes next?\n$row, ?", start + step * 5, "Look at how much the numbers grow each time.")
+            numberQuestion("What number comes next?\n$row, ?", start + step * 5, "The same amount is added each time.")
         }
-        "times" -> {
-            val maxFactor = (6 + level / 3).coerceAtMost(12)
-            val a = random.nextInt(2, maxFactor + 1)
-            val b = random.nextInt(2, maxFactor + 1)
-            numberQuestion("What is $a \u00D7 $b?", a * b, "Try counting in groups of $a.")
-        }
-        "bonds" -> {
-            val target = 15 + (level % 8) * 5
-            val part = random.nextInt(3, target - 3)
-            numberQuestion("Number bond: $part + ? = $target", target - part, "Think about how much is needed to reach $target.")
-        }
-        "fractions" -> {
-            val denominator = random.nextInt(3, 10)
-            val numerator = random.nextInt(1, denominator)
-            val factor = 2 + level % 3
-            val answer = "${numerator * factor}/${denominator * factor}"
-            val options = listOf(answer, "${numerator + 1}/${denominator + 1}", "$numerator/$denominator", "${numerator * factor}/${denominator}").distinct().take(4).shuffled(random)
-            val completed = if (options.size == 4) options else (options + listOf("1/2", "2/3", "3/4", "4/5").filterNot { it in options || it == answer }).take(4)
-            ChoicePuzzle("Which fraction is equal to\n$numerator/$denominator?", answer, completed, "Equivalent fractions have the same value. Multiply the top and bottom by the same number.")
-        }
-        "shapes" -> {
-            val sets = listOf(listOf("\u25CF", "\u25A0", "\u25B2"), listOf("\u2605", "\u25C6", "\u25CB"), listOf("\u25B2", "\u25A0", "\u25CF"))
-            val shapes = sets[(level - 1) % sets.size]
-            val row = listOf(shapes[0], shapes[1], shapes[2], shapes[0], shapes[1]).joinToString("   ")
-            val options = (shapes + listOf("\u2605", "\u25A0", "\u2764")).distinct().take(4).shuffled(random)
-            ChoicePuzzle("What shape comes next?\n$row   ?", shapes[2], options, "The shapes repeat in the same order.")
+        "letterlogic" -> {
+            val start = random.nextInt(0, 10)
+            val step = 2 + (level - 1) % 4
+            val letters = (0..3).map { ('A'.code + start + it * step).toChar() }
+            val answer = ('A'.code + start + 4 * step).toChar().toString()
+            textQuestion("Which letter comes next?\n${letters.joinToString("  →  ")}  →  ?", answer,
+                listOf(('A'.code + start + 4 * step + 1).toChar().toString(), ('A'.code + start + 4 * step - 1).toChar().toString(), "Z"), "Move forward by the same number of letters each time.")
         }
         "odd" -> {
             val step = 2 + level % 4
@@ -585,30 +577,37 @@ private fun makeChoicePuzzle(modeId: String, level: Int): ChoicePuzzle {
             val oddIndex = random.nextInt(1, 5)
             val row = (0..4).map { i -> start + step * i + if (i == oddIndex) 1 else 0 }
             val options = (listOf(row[oddIndex]) + row.filterIndexed { index, _ -> index != oddIndex }.take(3)).shuffled(random)
-            ChoicePuzzle("One number breaks the count-by-$step pattern. Which one?\n${row.joinToString(", ")}", row[oddIndex].toString(), options.map(Int::toString), "All the other numbers go up by $step each time.")
+            ChoicePuzzle("One number breaks the count-by-$step pattern. Which one?\n${row.joinToString(", ")}", row[oddIndex].toString(), options.map(Int::toString), "All the other numbers increase by $step.")
         }
-        "place" -> {
-            val digits = List(4) { random.nextInt(1, 10) }
-            val number = digits.joinToString("").toInt()
-            val place = random.nextInt(0, 4)
-            val digit = digits[3 - place]
-            val answer = digit * when (place) { 0 -> 1; 1 -> 10; 2 -> 100; else -> 1000 }
-            numberQuestion("In $number, what is the value of the ${when (place) { 0 -> "ones"; 1 -> "tens"; 2 -> "hundreds"; else -> "thousands" }} digit?", answer, "Look at the digit's position, not just the digit itself.")
+        "logic" -> textQuestion("Mira, Rafi and Toma each chose a different colour: red, blue and green. Mira did not choose red. Rafi chose blue. Toma did not choose green. Who chose green?",
+            "Mira", listOf("Rafi", "Toma", "Cannot be determined"), "Use each clue to eliminate impossible choices.")
+        "grid" -> {
+            val a = 2 + level % 5
+            val b = 3 + level % 4
+            numberQuestion("Complete the grid. Each row increases by one:\n$a  ${a + 1}  ${a + 2}\n$b  ${b + 1}  ${b + 2}\n${a + b}  ${a + b + 1}  ?", a + b + 2, "Each row increases by one from left to right.")
         }
+        "detective" -> textQuestion("A library book went missing. Ava says: “Ben took it.” Ben says: “I did not take it.” Cara says: “Ava is telling the truth.” Exactly one statement is true. Who took the book?",
+            "Ben", listOf("Ava", "Cara", "Not enough clues"), "Test each person as the culprit and count the true statements.")
         "balance" -> {
-            val leftA = random.nextInt(5, 20)
-            val leftB = random.nextInt(4, 15)
+            val leftA = random.nextInt(8, 25)
+            val leftB = random.nextInt(4, 18)
             val rightA = random.nextInt(2, leftA + leftB - 1)
-            numberQuestion("Balance the beam:\n$leftA + $leftB = $rightA + ?", leftA + leftB - rightA, "Find the total on the left, then fill the missing part on the right.")
+            numberQuestion("Balance the beam:\n$leftA + $leftB = $rightA + ?", leftA + leftB - rightA, "Find the left total, then subtract the known right value.")
         }
-        "riddle" -> {
-            val tens = random.nextInt(2, 6)
-            val ones = random.nextListOfEvenDigit()
-            val sum = tens + ones
-            val answer = tens * 10 + ones
-            numberQuestion("Number riddle: I am even. My tens digit is $tens, and my digits add to $sum. What am I?", answer, "Use the tens digit clue first, then find the ones digit.")
+        "equation" -> {
+            val x = random.nextInt(3, 20)
+            val multiplier = 2 + level % 5
+            numberQuestion("Solve the equation:\n${multiplier} × ? + $x = ${multiplier * (x + 4) + x}", x + 4, "Undo the addition first, then divide by the multiplier.")
         }
-        else -> ChoicePuzzle("Pick a number game!", "24", listOf("24", "18", "12", "30"), "Try the target puzzle.")
+        "direction" -> {
+            val turns = listOf("right", "left", "left", "right").take(2 + level % 3)
+            var facing = 0
+            turns.forEach { facing = (facing + if (it == "right") 1 else 3) % 4 }
+            val directions = listOf("North", "East", "South", "West")
+            textQuestion("You face North. Turn ${turns.joinToString(", then ")}. Which direction are you facing now?",
+                directions[facing], directions.filterNot { it == directions[facing] }, "A right turn is clockwise; a left turn is anticlockwise.")
+        }
+        else -> ChoicePuzzle("Choose a puzzle category.", "A", listOf("A", "B", "C", "D"), "Read the clues carefully.")
     }
 }
 
