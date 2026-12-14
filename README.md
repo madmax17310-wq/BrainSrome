@@ -16,3 +16,6 @@ Open the `android` folder in Android Studio. It uses JDK 17, Gradle 9.6.0, and A
 
 See [android/README.md](android/README.md) for build setup and play details.
 
+## Web deployment
+
+The Mergebound browser game is hosted on Cloudflare Pages at https://brainsrome.pages.dev. The Pages project is connected to this repository's `main` branch. No build command is required; Cloudflare serves the repository root directly. Production deployments are triggered by pushes to `main`.
