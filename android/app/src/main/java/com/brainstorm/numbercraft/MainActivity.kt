@@ -554,8 +554,7 @@ private fun makeChoicePuzzle(modeId: String, level: Int): ChoicePuzzle {
     }
     return when (modeId) {
         "numberlogic" -> {
-            val n = level + 2
-            numberQuestion("Crack the pattern: 2, 6, 12, 20, ${n * (n + 1)}, ?", (n + 1) * (n + 2), "Each term is the product of two consecutive numbers.")
+            numberQuestion("Crack the pattern: 2, 6, 12, 20, 30, ?", 42, "Each term is the product of two consecutive numbers: 1×2, 2×3, 3×4, and so on.")
         }
         "sequence" -> {
             val start = random.nextInt(1, 12)
@@ -586,7 +585,7 @@ private fun makeChoicePuzzle(modeId: String, level: Int): ChoicePuzzle {
             val b = 3 + level % 4
             numberQuestion("Complete the grid. Each row increases by one:\n$a  ${a + 1}  ${a + 2}\n$b  ${b + 1}  ${b + 2}\n${a + b}  ${a + b + 1}  ?", a + b + 2, "Each row increases by one from left to right.")
         }
-        "detective" -> textQuestion("A library book went missing. Ava says: “Ben took it.” Ben says: “I did not take it.” Cara says: “Ava is telling the truth.” Exactly one statement is true. Who took the book?",
+        "detective" -> textQuestion("A library book went missing. Ava says: “I did not take it.” Ben says: “Ava took it.” Cara says: “Ben did not take it.” Exactly one statement is true. Who took the book?",
             "Ben", listOf("Ava", "Cara", "Not enough clues"), "Test each person as the culprit and count the true statements.")
         "balance" -> {
             val leftA = random.nextInt(8, 25)
